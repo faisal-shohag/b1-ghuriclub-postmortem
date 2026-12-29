@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+<defs><clipPath id="d"><path d="M120 6 234 116 120 232 6 116Z"/></clipPath></defs>
+<path d="M120 226 98 282 142 282Z" fill="#0b8a5a"/>
+<g clip-path="url(#d)"><rect width="240" height="300" fill="#0b8a5a"/><circle cx="120" cy="112" r="50" fill="#fff"/><circle cx="120" cy="94" r="46" fill="#0b8a5a"/></g>
+<path id="fold" d="M120 6 234 116 120 232Z" fill="#14213d" opacity=".12"/>
+<path d="M120 6V282" stroke="#7a4a1e" stroke-width="4" fill="none"/>
+<path d="M8 116Q120 18 232 116" stroke="#7a4a1e" stroke-width="3.5" fill="none"/>
+</svg>

@@ -1,0 +1,6 @@
+/* Rebuild: npx @tailwindcss/cli -i tailwind.src.css -o tailwind.css --minify
+   No layers and no preflight on purpose: the site's own reset must not beat these utilities. */
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities" source(none);
+@source "./index.html";
+@source "./postmortem/data.js";
