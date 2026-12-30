@@ -48,4 +48,14 @@ const css = readCss('color: red;\nmargin: 0; colr: blue; padding', name => ['col
 assert.equal(JSON.stringify(css), '{"good":{"color":"red","margin":"0"},"bad":["colr: blue","padding"]}');
 assert.equal(JSON.stringify(readCss('h1 { color: red; }', () => true)), '{"good":{"color":"red"},"bad":[]}');
 assert.equal(JSON.stringify(cssChanges({ color: 'white', margin: '0', gap: '4px' }, css.good)), '{"css":{"color":"red"},"off":["gap"]}');
+
+// Practice 1.2: ten tasks cover every lesson, and every value a student needs is in the answer.
+const TASKS = vm.runInNewContext(read('practice1-2/tasks.js') + ';TASKS');
+assert.equal(TASKS.length, 10);
+for (let n = 1; n <= 11; n++) assert(TASKS.some(t => t.topic.split(' and ').includes('1.2-' + n)), `no practice task for 1.2-${n}`);
+for (const t of TASKS) {
+  assert(t.checks.length && t.hints.length === 3 && (t.html.done || t.css.done), `${t.title} is incomplete`);
+  const answer = (t.html.done ?? '') + (t.css.done ?? '');
+  for (const [value] of t.values) assert(answer.includes(value), `${t.title}: ${value} is not in the answer`);
+}
 console.log('All checks pass');

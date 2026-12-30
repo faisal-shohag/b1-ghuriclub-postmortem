@@ -12,6 +12,7 @@ Open `index.html` in a browser. There is nothing to install.
 ## Files
 
 - `index.html`, `rules.html`: the simple website
+- `practice1-2/`: ten HTML and CSS tasks at `/practice1-2`. Students match a target picture and win kites. Tasks live in `tasks.js`
 - `postmortem/data.js`: all lesson text, tag descriptions and prompts
 - `postmortem/edits.js`: saves what students change under "Try it" in localStorage
 - `postmortem/labs.js`: the "Practice" experiments under "Try it"
@@ -21,4 +22,4 @@ After changing Tailwind classes in `index.html`, rebuild `tailwind.css` with the
 
 ## Built with
 
-HTML, CSS and JavaScript. No framework and no libraries.
+HTML, CSS and JavaScript. No framework. The practice page uses [snapdom](https://github.com/zumerlab/snapdom) 3.12.0 (MIT, copied into `practice1-2/`) to photograph the student's page and compare it with the target.
