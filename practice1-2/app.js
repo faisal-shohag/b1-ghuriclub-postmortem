@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const W = 400, H = 300, PASS = 90, KEY = 'web-postmortem-practice1-2';
+const W = 400, H = 300, PASS = 90, KEY = 'web-postmortem-practice' + MODULE.id;
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = s => esc(s).replace(/`(.+?)`/g, '<code>$1</code>');
 
@@ -39,7 +39,7 @@ function drawSky() {
 const paint = {
   html: s => esc(s).replace(/(&lt;!--[\s\S]*?(?:--&gt;|$))|(&lt;[!/]?)([\w-]+)((?:[^&"]|"[^"]*"|&(?!gt;))*)(&gt;)?/g, (all, note, open, name, attrs, end = '') =>
     note ? `<i class="note">${note}</i>` : `<i class="mark">${open}</i><i class="tag">${name}</i>${attrs.replace(/([\w-]+)(=)("[^"]*"?)?/g, '<i class="prop">$1</i>$2<i class="text">$3</i>').replaceAll('undefined', '')}<i class="mark">${end}</i>`),
-  css: s => esc(s).replace(/(\/\*[\s\S]*?(?:\*\/|$))|([\w-]+)(\s*:)([^;}\n]*)|([^{}\n;]+)(?=\{)/g, (all, note, prop, colon, value, selector) =>
+  css: s => esc(s).replace(/(\/\*[\s\S]*?(?:\*\/|$))|([^{}\n;]+)(?=\{)|([\w-]+)(\s*:)([^;}\n]*)/g, (all, note, selector, prop, colon, value) =>
     note ? `<i class="note">${note}</i>` : prop ? `<i class="prop">${prop}</i>${colon}<i class="text">${value}</i>` : `<i class="tag">${selector}</i>`)
 };
 const areas = {};
@@ -90,6 +90,8 @@ function build(html, css) {
   // A full page needs its own link tag, like a real one. A short piece of HTML gets the CSS for free.
   if (link) link.replaceWith(style); else if (!/<html/i.test(html)) page.head.append(style);
   for (const img of page.querySelectorAll('img')) if (/^(\.\/)?kite\.svg$/.test(img.getAttribute('src'))) img.setAttribute('src', KITE_FILE);
+  // Nothing may load or start by itself: stills() puts a picture in place of every player.
+  for (const el of page.querySelectorAll('video, audio, iframe')) { el.removeAttribute('autoplay'); el.setAttribute(el.localName === 'iframe' ? 'srcdoc' : 'preload', el.localName === 'iframe' ? '' : 'none'); }
   page.head.insertAdjacentHTML('afterbegin', '<base target="_blank"><style data-file="frame">html{overflow:hidden}</style>');
   return '<!DOCTYPE html>' + page.documentElement.outerHTML;
 }
@@ -98,26 +100,52 @@ function put(frame, page) {
   d.open(); d.write(page); d.close();
   return d;
 }
+/* Players look different in every browser and cannot be photographed, so a drawing with the same size and style takes their place. */
+const drawing = (w, h, inside) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none">${inside}</svg>`)}`;
+const STILLS = {
+  video: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#3f8be0"/><path d="M84 14 118 46 84 82 50 46Z" fill="#ffc21a"/><path d="M50 46H118L84 82Z" fill="#e0246b"/><path d="M0 100H168V126H0Z" fill="#14213d"/><path d="M10 106V120L21 113Z" fill="#fff"/><path d="M30 111H156V115H30Z" fill="#8fa3c8"/>'),
+  iframe: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#1b1b1b"/><rect x="56" y="43" width="56" height="40" rx="10" fill="#f00"/><path d="M77 53V73L94 63Z" fill="#fff"/>'),
+  audio: drawing(352, 48, '<rect width="352" height="48" rx="24" fill="#fff"/><path d="M20 15V33L35 24Z" fill="#14213d"/><path d="M52 22H290V26H52Z" fill="#8fa3c8"/><path d="M308 20H314L322 13V35L314 28H308Z" fill="#14213d"/>')
+};
+function stills(d) {
+  for (const el of d.querySelectorAll('video, audio, iframe')) {
+    const style = getComputedStyle(el), img = d.createElement('img');
+    for (const prop of style) img.style.setProperty(prop, style.getPropertyValue(prop));
+    img.style.objectFit = 'fill';
+    img.src = STILLS[el.localName];
+    el.replaceWith(img);
+  }
+}
 const code = () => [areas.html.value, areas.css.value];
-const showLive = () => put($('#live'), build(...code()));
+const showLive = () => stills(put($('#live'), build(...code())));
 
 /* snapdom takes the photo in a hidden frame that always has the same size. */
-const studio = Object.assign(document.createElement('iframe'), { width: W, height: H, className: 'studio', tabIndex: -1, title: 'Camera' });
-studio.setAttribute('sandbox', 'allow-same-origin');
-studio.setAttribute('aria-hidden', 'true');
-document.body.append(studio);
+let studio;
+function newStudio() {
+  // A new frame each time: snapdom remembers styles per document and misses a new :has() rule in an old one.
+  studio?.remove();
+  studio = Object.assign(document.createElement('iframe'), { width: W, height: H, className: 'studio', tabIndex: -1, title: 'Camera' });
+  studio.setAttribute('sandbox', 'allow-same-origin');
+  studio.setAttribute('aria-hidden', 'true');
+  document.body.append(studio);
+  return studio;
+}
 let queue = Promise.resolve();
-// `read` looks at the page before the next photo replaces it.
+// `read` looks at the page before the players become drawings and the next photo replaces it.
 const snap = (html, css, read) => queue = queue.catch(() => {}).then(async () => {
-  const d = put(studio, build(html, css));
-  await Promise.all([...d.images].map(i => i.decode().catch(() => {})));
+  const d = put(newStudio(), build(html, css));
+  const ready = () => Promise.all([...d.images].map(i => i.decode().catch(() => {})));
+  await ready();
+  const found = read?.(d);
+  stills(d);
+  await ready();
   const photo = await snapdom.toCanvas(d.documentElement, { scale: 1, dpr: 1, embedFonts: false, cache: 'disabled' });
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const pen = canvas.getContext('2d', { willReadFrequently: true });
   // The body colour fills the whole window in a browser, so fill it here too.
   for (const colour of ['white', getComputedStyle(d.body).backgroundColor, getComputedStyle(d.documentElement).backgroundColor]) { pen.fillStyle = colour; pen.fillRect(0, 0, W, H); }
   pen.drawImage(photo, 0, 0);
-  return { url: canvas.toDataURL(), dots: pen.getImageData(0, 0, W, H).data, read: read?.(d) };
+  return { url: canvas.toDataURL(), dots: pen.getImageData(0, 0, W, H).data, read: found };
 });
 function wrongDots(a, b) {
   let n = 0;
@@ -240,7 +268,7 @@ function win(match) {
   $('#win').innerHTML = `<div class="prize">${kite(i, 'w')}</div>
     <h2 id="win-title">${all ? 'All ten kites are flying!' : `Kite ${i + 1} is yours!`}</h2>
     ${stars(mine(i).stars)}
-    <p>${all ? 'You finished module 1.2. You can build a page with HTML and style it with CSS.' : match === 100 ? 'A perfect match.' : `${match}% match. Reach 100% for three stars.`}</p>
+    <p>${all ? MODULE.end : match === 100 ? 'A perfect match.' : `${match}% match. Reach 100% for three stars.`}</p>
     <form method="dialog">${all ? '<button class="main">Look at my sky</button>' : `<button class="main" value="${(i + 1 + next) % 10}">Next task</button><button class="quiet">Stay here</button>`}</form>`;
   $('#win').returnValue = '';
   $('#win').showModal();

@@ -49,13 +49,17 @@ assert.equal(JSON.stringify(css), '{"good":{"color":"red","margin":"0"},"bad":["
 assert.equal(JSON.stringify(readCss('h1 { color: red; }', () => true)), '{"good":{"color":"red"},"bad":[]}');
 assert.equal(JSON.stringify(cssChanges({ color: 'white', margin: '0', gap: '4px' }, css.good)), '{"css":{"color":"red"},"off":["gap"]}');
 
-// Practice 1.2: ten tasks cover every lesson, and every value a student needs is in the answer.
-const TASKS = vm.runInNewContext(read('practice1-2/tasks.js') + ';TASKS');
-assert.equal(TASKS.length, 10);
-for (let n = 1; n <= 11; n++) assert(TASKS.some(t => t.topic.split(' and ').includes('1.2-' + n)), `no practice task for 1.2-${n}`);
-for (const t of TASKS) {
-  assert(t.checks.length && t.hints.length === 3 && (t.html.done || t.css.done), `${t.title} is incomplete`);
-  const answer = (t.html.done ?? '') + (t.css.done ?? '');
-  for (const [value] of t.values) assert(answer.includes(value), `${t.title}: ${value} is not in the answer`);
+// Practice pages: ten tasks cover every lesson, and every value a student needs is in the answer.
+const lessons = { '1.2': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '1.3': [1, 2, 3, 4, 5, 6, 7, 8, 'A', 'R'] };
+for (const module in lessons) {
+  const { MODULE, TASKS } = vm.runInNewContext(read(`practice${module.replace('.', '-')}/tasks.js`) + ';({ MODULE, TASKS })');
+  assert.equal(MODULE.id, module.replace('.', '-'));
+  assert.equal(TASKS.length, 10);
+  for (const n of lessons[module]) assert(TASKS.some(t => t.topic.split(' and ').includes(`${module}-${n}`)), `no practice task for ${module}-${n}`);
+  for (const t of TASKS) {
+    assert(t.checks.length && t.hints.length === 3 && (t.html.done || t.css.done), `${t.title} is incomplete`);
+    const answer = (t.html.done ?? '') + (t.css.done ?? '');
+    for (const [value] of t.values) assert(answer.includes(value), `${t.title}: ${value} is not in the answer`);
+  }
 }
 console.log('All checks pass');

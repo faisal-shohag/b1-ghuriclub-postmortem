@@ -1,6 +1,7 @@
 // The ten tasks. `start` is what the student gets, `done` makes the target image.
 // ready: true means that file is finished and cannot be edited.
 // Checks look at the student's page (d) and their CSS without comments (css).
+const MODULE = { id: '1-2', end: 'You finished module 1.2. You can build a page with HTML and style it with CSS.' };
 const RESET = `* {
   margin: 0;
   padding: 0;
