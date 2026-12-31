@@ -103,9 +103,9 @@ function put(frame, page) {
 /* Players look different in every browser and cannot be photographed, so a drawing with the same size and style takes their place. */
 const drawing = (w, h, inside) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none">${inside}</svg>`)}`;
 const STILLS = {
-  video: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#3f8be0"/><path d="M84 14 118 46 84 82 50 46Z" fill="#ffc21a"/><path d="M50 46H118L84 82Z" fill="#e0246b"/><path d="M0 100H168V126H0Z" fill="#14213d"/><path d="M10 106V120L21 113Z" fill="#fff"/><path d="M30 111H156V115H30Z" fill="#8fa3c8"/>'),
-  iframe: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#1b1b1b"/><rect x="56" y="43" width="56" height="40" rx="10" fill="#f00"/><path d="M77 53V73L94 63Z" fill="#fff"/>'),
-  audio: drawing(352, 48, '<rect width="352" height="48" rx="24" fill="#fff"/><path d="M20 15V33L35 24Z" fill="#14213d"/><path d="M52 22H290V26H52Z" fill="#8fa3c8"/><path d="M308 20H314L322 13V35L314 28H308Z" fill="#14213d"/>')
+  video: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#3f8be0"/><path d="M36 10 58 32 36 58 14 32Z" fill="#ffc21a"/><path d="M14 32H58L36 58Z" fill="#e0246b"/><path d="M136 22 152 38 136 57 120 38Z" fill="#fff"/><path d="M36 58Q44 80 34 100M136 57Q128 80 138 100" fill="none" stroke="#fff"/><circle cx="84" cy="54" r="21" fill="#14213d"/><path d="M78 43V65L96 54Z" fill="#fff"/><path d="M0 96H168V126H0Z" fill="#14213d"/><path d="M10 104V118L21 111Z" fill="#fff"/><text x="28" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text><path d="M58 109H140V113H58Z" fill="#8fa3c8"/><circle cx="60" cy="111" r="5" fill="#fff"/><path d="M148 108V105H151M157 105H160V108M160 114V117H157M151 117H148V114" fill="none" stroke="#fff" stroke-width="2"/>'),
+  iframe: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#1b1b1b"/><circle cx="17" cy="16" r="9" fill="#8fa3c8"/><text x="32" y="20" font-family="Arial" font-size="12" fill="#fff">YouTube video</text><rect x="58" y="44" width="52" height="37" rx="10" fill="#f00"/><path d="M78 53V72L94 62.5Z" fill="#fff"/><path d="M0 122H168V126H0Z" fill="#6b6b6b"/><path d="M0 122H40V126H0Z" fill="#f00"/><text x="8" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text>'),
+  audio: drawing(352, 48, '<rect width="352" height="48" rx="24" fill="#fff"/><path d="M20 15V33L35 24Z" fill="#14213d"/><text x="46" y="29" font-family="Arial" font-size="14" fill="#14213d">0:00</text><path d="M88 22H290V26H88Z" fill="#8fa3c8"/><circle cx="90" cy="24" r="6" fill="#14213d"/><path d="M308 20H314L322 13V35L314 28H308Z" fill="#14213d"/>')
 };
 function stills(d) {
   for (const el of d.querySelectorAll('video, audio, iframe')) {
@@ -287,7 +287,7 @@ function drawBrief() {
     <h3>Must have</h3>
     <ul class="checks">${t.checks.map(([label]) => `<li><span>${rich(label)}</span></li>`).join('')}</ul>
     <h3>Use these</h3>
-    <ul class="values">${t.values.map(([v, what]) => `<li><button data-copy="${esc(v).replace(/"/g, '&quot;')}" title="Copy">${/^(#\w{6}|white)$/.test(v) ? `<i style="background:${v}"></i>` : ''}<code>${esc(v)}</code></button><span>${rich(what)}</span></li>`).join('')}</ul>
+    <ul class="values">${t.values.map(([v, what]) => `<li${v.length > 30 ? ' class="long"' : ''}><button data-copy="${esc(v).replace(/"/g, '&quot;')}" title="Copy">${/^(#\w{6}|white)$/.test(v) ? `<i style="background:${v}"></i>` : ''}<code>${esc(v)}</code></button><span>${rich(what)}</span></li>`).join('')}</ul>
     <h3>Need help?</h3>
     ${m.hints ? `<ol class="hints">${t.hints.slice(0, m.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol>` : ''}
     ${answer ? files.map(([name, f]) => `<p><b>${name}</b></p><pre class="answer">${esc(f.done)}</pre>`).join('') : `<button class="quiet" id="hint">${m.hints < total ? `Show hint ${m.hints + 1} of ${total}` : 'Show the answer'}</button>${m.hints === total && !m.stars ? '<p class="small">With the answer open, this kite gives one star.</p>' : ''}`}

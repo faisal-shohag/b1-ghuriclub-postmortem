@@ -817,7 +817,7 @@ h2 {
   {
     topic: '1.3-R', about: 'Flexbox recap', title: 'Four Flexbox drills',
     say: ['Four rows with the same three boxes. Move them with Flexbox only.', 'Look at the numbers. In the last row they go backwards.'],
-    values: [['flex', '`display` of every `.row`'], ['center', '`align-items` of every `.row`, and `.one`'], ['flex-end', '`.two`'], ['space-between', '`.three`'], ['row-reverse', '`.four`'], ['12px', '`gap` of `.four`']],
+    values: [['flex', '`display` of every `.row`'], ['center', '`align-items` of every `.row`'], ['center', '`justify-content` of `.one`'], ['flex-end', '`justify-content` of `.two`'], ['space-between', '`justify-content` of `.three`'], ['row-reverse', '`flex-direction` of `.four`'], ['12px', '`gap` of `.four`']],
     html: { ready: true, start: `<div class="row one"><b>1</b><b>2</b><b>3</b></div>
 <div class="row two"><b>1</b><b>2</b><b>3</b></div>
 <div class="row three"><b>1</b><b>2</b><b>3</b></div>
