@@ -38,7 +38,6 @@ code, pre, textarea { font-family: var(--mono); font-variant-ligatures: none; }
 main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-template-columns: clamp(260px, var(--brief, clamp(340px, 28vw, 460px)), 40vw) 1.25rem minmax(0, 1fr) 1.25rem clamp(240px, var(--pics, calc(var(--pic) * 4 / 3)), 32vw); height: max(560px, 100dvh - 168px); padding: 1rem 1.25rem; }
 .brief { overflow-y: auto; padding: 1.1rem; border-radius: 12px; background: var(--paper); }
 .brief > * + * { margin-top: 0.7rem; }
-.topic { line-height: 1.35; font-size: 0.95rem; color: var(--blue); font-weight: 600; }
 .brief h2 { font-size: 1.7rem; font-weight: 800; }
 .brief h3 { margin-top: 1.2rem; font-size: 1.1rem; }
 .brief p code, .brief li code { font-size: 0.85em; font-weight: 600; color: var(--pink); }

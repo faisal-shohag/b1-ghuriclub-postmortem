@@ -1,4 +1,5 @@
 // The ten tasks. `start` is what the student gets, `done` makes the target image.
+// `topic` is the lesson number. Students do not see it; test.js uses it.
 // ready: true means that file is finished and cannot be edited.
 // Checks look at the student's page (d) and their CSS without comments (css).
 const MODULE = { id: '1-2', end: 'You finished module 1.2. You can build a page with HTML and style it with CSS.' };
@@ -11,7 +12,7 @@ const RESET = `* {
 
 const TASKS = [
   {
-    topic: '1.2-1 and 1.2-5', about: 'First page and the DOM tree', title: 'Build the page tree',
+    topic: '1.2-1 and 1.2-5', title: 'Build the page tree',
     say: ['The browser reads your HTML as a tree. Build this tree and the page will match the picture.', 'The CSS is ready. Write only HTML.'],
     tree: `body
 ├─ header
@@ -80,7 +81,7 @@ p {
     hints: ['Everything people see goes between `<body>` and `</body>`.', 'A tag inside another tag is its child: `<header> <h1>Ghuri Club</h1> </header>`.', 'After `</header>`, open `<main>`. Put both paragraphs in it, then write `</main>`.']
   },
   {
-    topic: '1.2-2', about: 'HTML text', title: 'Write the notice',
+    topic: '1.2-2', title: 'Write the notice',
     say: ['Copy the words from the picture. Choose the right tag for each part.', 'Look for text that is bold, slanted or highlighted.'],
     values: [['Kite day', 'main heading'], ['Before you fly', 'second heading']],
     html: { start: '', done: `<h1>Kite day</h1>
@@ -125,7 +126,7 @@ mark {
     hints: ['There are two paragraphs. The second one has two lines.', 'Wrap only the word, not the whole line: `the <strong>rooftop</strong> at`.', 'The full stop after 3 pm is outside `mark`.']
   },
   {
-    topic: '1.2-3', about: 'Lists, links, images and buttons', title: 'Show one kite',
+    topic: '1.2-3', title: 'Show one kite',
     say: ['Make a small product page with a picture, a list, a link and a button.', 'The CSS is ready. The order of your tags matters.'],
     values: [['kite.svg', 'image file, ready to use'], ['rules.html', 'where the link goes']],
     html: { start: '', done: `<img src="kite.svg" alt="Pink and yellow paper kite">
@@ -185,7 +186,7 @@ button {
     hints: ['Order: image, heading, list, link, button.', 'An image has no closing tag: `<img src="kite.svg" alt="Paper kite">`.', 'Put the link in a paragraph: `<p><a href="rules.html">Read the safety rules</a></p>`.']
   },
   {
-    topic: '1.2-4', about: 'HTML forms', title: 'Make the join form',
+    topic: '1.2-4', title: 'Make the join form',
     say: ['A form with three questions and one button.', 'Join every label to its field, so a click on the label opens the field.'],
     values: [['Beginner', 'first choice in the list'], ['Expert', 'second choice']],
     html: { start: `<form>
@@ -255,7 +256,7 @@ button {
     hints: ['`for` on the label and `id` on the field must be the same word.', '`<label for="email">Email</label>` then `<input type="email" id="email">`.', 'A list of choices is `<select id="level">` with `<option>` tags inside.']
   },
   {
-    topic: '1.2-6', about: 'Three places for CSS', title: 'Paint from three places',
+    topic: '1.2-6', title: 'Paint from three places',
     say: ['CSS can live in three places. Use each one once.', 'External: in `style.css`, colour the page. Internal: in the `style` tag, colour the heading. Inline: with a `style` attribute, colour the last paragraph.'],
     values: [['#14213d', 'page background, external'], ['white', 'page text, external'], ['#ffc21a', 'heading text, internal'], ['#7fd1ff', 'last paragraph text, inline']],
     html: { start: `<!DOCTYPE html>
@@ -313,7 +314,7 @@ button {
     hints: ['`color` is for the letters. `background-color` is for what is behind them.', 'Inside the `style` tag you write normal CSS: `h1 { color: #ffc21a; }`.', 'Inline CSS has no selector and no curly braces: `<p style="color: #7fd1ff;">`.']
   },
   {
-    topic: '1.2-7', about: 'CSS selectors', title: 'Pick the right kites',
+    topic: '1.2-7', title: 'Pick the right kites',
     say: ['The HTML is ready. Read it and find which rows have a class or an id.', 'Use one selector of each kind.'],
     values: [['0', 'margin and padding of everything'], ['white', 'background of every `li`'], ['#b9c4d6', 'background of sold kites'], ['#ffc21a', 'background of the best kite'], ['#d11d61', 'text of `b` inside `li`']],
     html: { ready: true, start: `<h1>Kites for sale</h1>
@@ -391,7 +392,7 @@ li b {
     hints: ['A dot means class. A hash means id. A star means everything.', '`* { margin: 0; padding: 0; }` removes the space the browser adds.', '`li b` means: every `b` that is inside an `li`.']
   },
   {
-    topic: '1.2-8', about: 'CSS box model', title: 'Build one box',
+    topic: '1.2-8', title: 'Build one box',
     say: ['A box has four layers: content, padding, border and margin.', 'Give this box its layers. The whole box must be 260px wide.'],
     values: [['200px', 'width'], ['100px', 'height'], ['24px', 'padding'], ['6px solid #d11d61', 'border'], ['40px', 'margin'], ['white', 'background']],
     html: { ready: true, start: `<div class="box">
@@ -435,7 +436,7 @@ li b {
     hints: ['Padding is inside the border. Margin is outside it.', '200 + 24 + 24 + 6 + 6 = 260. Width, two paddings, two borders.', 'A border needs three things: `border: 6px solid #d11d61;`.']
   },
   {
-    topic: '1.2-9', about: 'Font and background', title: 'Design the poster',
+    topic: '1.2-9', title: 'Design the poster',
     say: ['The HTML is ready. Style the letters and what is behind them.', 'The kite is a background image. It shows only once, in the bottom right corner.'],
     values: [['Georgia, serif', 'font of the poster'], ['#ffc21a', 'background colour'], ['url("kite.svg")', 'background image'], ['140px', 'background size'], ['52px', 'heading size'], ['normal', 'heading weight'], ['22px', 'paragraph size'], ['italic', 'paragraph style']],
     html: { ready: true, start: `<section id="poster">
@@ -490,7 +491,7 @@ p {
     hints: ['Put `font-family` on `#poster`. The heading and paragraph take it from their parent.', '`background-repeat: no-repeat;` shows the image once.', '`background-position: right bottom;` moves it to the corner. `background-size: 140px;` sets its width.']
   },
   {
-    topic: '1.2-10', about: 'display, visibility and box-shadow', title: 'Hide and line up',
+    topic: '1.2-10', title: 'Hide and line up',
     say: ['Put the cards next to each other and give them a shadow.', 'The old notice must leave no space. The lent kite must leave an empty space.'],
     values: [['112px', 'card width'], ['8px', 'card padding'], ['white', 'card background'], ['0 8px 16px #7d9cc4', 'card shadow']],
     html: { ready: true, start: `<p class="old">This notice is old.</p>
@@ -576,7 +577,7 @@ img {
     hints: ['A `div` takes a whole line. `display: inline-block;` lets boxes sit side by side.', '`display: none;` removes the box. `visibility: hidden;` hides it but keeps its place.', 'Shadow order: right, down, blur, colour. `box-shadow: 0 8px 16px #7d9cc4;`']
   },
   {
-    topic: '1.2-11', about: 'Module 1.2 final', title: 'Make a kite card alone',
+    topic: '1.2-11', title: 'Make a kite card alone',
     say: ['The last kite. Write the HTML and the CSS yourself.', 'One card with an image, a heading, a paragraph and a button.'],
     values: [['#1e66c9', 'page background'], ['Arial, sans-serif', 'font'], ['240px', 'card width'], ['24px 80px', 'card margin'], ['16px', 'card padding and card corners'], ['white', 'card background'], ['0 12px 24px #14213d', 'card shadow'], ['96px', 'image width'], ['28px', 'heading size'], ['12px', 'space under the paragraph'], ['10px 24px', 'button padding'], ['30px', 'button corners'], ['bold 16px Arial', 'button `font`'], ['#ffc21a', 'button background']],
     html: { start: `<div class="card">

@@ -9,7 +9,7 @@ const RESET = `* {
 
 const TASKS = [
   {
-    topic: '1.3-1', about: 'Video, audio and iframe', title: 'Add three players',
+    topic: '1.3-1', title: 'Add three players',
     say: ['Under the heading, add a video, then a YouTube player, then a sound player.', 'Here the players are still pictures, so they do not play. In your own project they will.'],
     values: [['kites.mp4', 'video file'], ['https://www.youtube.com/embed/M7lc1UVf-VE', 'address for the YouTube player'], ['wind.mp3', 'sound file']],
     html: { start: `<h1>Watch and listen</h1>
@@ -54,7 +54,7 @@ audio {
     hints: ['Order: heading, `video`, `iframe`, `audio`. Each one needs a closing tag.', '`controls` is one word with no value: `<video src="kites.mp4" controls></video>`.', 'An `iframe` shows another page inside yours: `<iframe src="..." title="YouTube video"></iframe>`.']
   },
   {
-    topic: '1.3-2', about: 'Tags with a meaning', title: 'Name every part',
+    topic: '1.3-2', title: 'Name every part',
     say: ['This page uses `div` for everything, so the browser does not know what each part is. The CSS cannot find the parts either.', 'Change every `div` to the right tag. Keep the words.'],
     tree: `body
 ├─ header
@@ -154,7 +154,7 @@ footer {
     hints: ['Change the opening tag and its closing tag: `<div>` and `</div>` become `<header>` and `</header>`.', 'The links are a menu, so their box is `nav`. Each line of news is an `article`.', 'Use the tree. The second big `div` is `main` and the `div` inside it is `section`.']
   },
   {
-    topic: '1.3-3', about: 'More form fields', title: 'Book a kite class',
+    topic: '1.3-3', title: 'Book a kite class',
     say: ['Finish the form: choose a day, tick a box, write a message and send.', 'The CSS is ready. Write only HTML.'],
     tree: `form
 ├─ h1
@@ -236,7 +236,7 @@ button {
     hints: ['A radio can sit inside its label: `<label><input type="radio" name="day"> Friday</label>`.', 'The checkbox works the same way: `<label><input type="checkbox"> I need a kite</label>`.', '`textarea` needs a closing tag. Join it with its label: `for="message"` and `id="message"`.']
   },
   {
-    topic: '1.3-4', about: 'Flexbox: display, direction, items', title: 'Row and column',
+    topic: '1.3-4', title: 'Row and column',
     say: ['The HTML is ready. Put the kites in a row and the steps in a column.', '`justify-content` moves items along the direction. `align-items` moves them across it.'],
     values: [['flex', '`display` of both boxes'], ['space-between', '`justify-content` of the row'], ['center', '`align-items` of both boxes'], ['column', '`flex-direction` of the steps'], ['8px', '`gap` between the steps']],
     html: { ready: true, start: `<div class="kites">
@@ -324,7 +324,7 @@ span {
     hints: ['Write `display: flex;` on the parent, not on the items. A row is the normal direction.', '`justify-content: space-between;` puts the first and last kite at the edges.', 'For the steps: `flex-direction: column;`, then `align-items: center;` and `gap: 8px;`.']
   },
   {
-    topic: '1.3-5', about: 'Navbar and links between files', title: 'Build the navbar',
+    topic: '1.3-5', title: 'Build the navbar',
     say: ['Three pages, one menu. Write a navbar with the club name on the left and a list of links on the right.', 'A link to another file of your site needs only the file name.'],
     tree: `nav
 ├─ a         Ghuri Club
@@ -407,7 +407,7 @@ a {
     hints: ['A list item with a link: `<li><a href="kites.html">Kites</a></li>`.', 'The `nav` has two children, `a` and `ul`. `justify-content: space-between;` pushes them apart.', 'The `ul` is a flex box too. `list-style: none;` removes the dots and `text-decoration: none;` removes the lines.']
   },
   {
-    topic: '1.3-6', about: 'A banner with Flexbox', title: 'Make the hero',
+    topic: '1.3-6', title: 'Make the hero',
     say: ['The hero is the first thing people see. Words on the left, picture on the right.', 'Put the words in one box. Then the hero has only two items.'],
     tree: `section.hero
 ├─ div
@@ -496,7 +496,7 @@ img {
     hints: ['Write the HTML first. The `div` closes before the `img`.', 'On `.hero`: `display: flex;` and `justify-content: space-between;`.', '`align-items: center;` puts the words in the middle of the height. It needs `height: 300px;` to have space.']
   },
   {
-    topic: '1.3-7', about: 'Card section', title: 'Three kite cards',
+    topic: '1.3-7', title: 'Three kite cards',
     say: ['One card is ready in the HTML. Make two more like it, then style all of them with one class.', 'The words and prices are in the picture.'],
     values: [['card', 'class of every card'], ['kite.svg', 'image of every card'], ['15px', '`gap` between cards'], ['110px', 'card width'], ['12px', 'card padding and card corners'], ['white', 'card background'], ['0 8px 16px #7d9cc4', 'card shadow']],
     html: { start: `<h1>Our kites</h1>
@@ -594,7 +594,7 @@ img {
     hints: ['Copy the whole first card, from `<div class="card">` to its `</div>`. Paste it twice and change the words.', '`.cards` is the parent of all cards. It gets `display: flex;` and `gap: 15px;`.', '`.card` is one card. Give it width, padding, border-radius, background-color and box-shadow.']
   },
   {
-    topic: '1.3-8', about: 'HTML summary, by hand', title: 'Write a whole page',
+    topic: '1.3-8', title: 'Write a whole page',
     say: ['Start from an empty file. Type every tag yourself, without copying or asking an AI.', 'The CSS is ready. If your tree is right, the page looks right.'],
     tree: `body
 ├─ header
@@ -717,7 +717,7 @@ footer {
     hints: ['Write the three big parts first: `header`, `main` and `footer`. Then fill them.', 'In `main` write `<section> ... </section>` and after it `<form> ... </form>`.', '`<label for="email">Your email</label>` goes with `<input type="email" id="email">`.']
   },
   {
-    topic: '1.3-A', about: 'Advanced: variables, :is and :has', title: 'Smart selectors',
+    topic: '1.3-A', title: 'Smart selectors',
     say: ['A custom property keeps one value in one place. Name it with two dashes and use it with `var()`.', '`:is()` picks any tag in its list. `:has()` picks a parent by what is inside it. The HTML stays as it is.'],
     values: [['--pink: #d11d61', 'first property, in `:root`'], ['--sun: #ffc21a', 'second property, in `:root`'], [':is(h1, h2, b)', 'text is pink'], ['.card:has(.new)', 'background is sun']],
     html: { ready: true, start: `<h1>Kites this week</h1>
@@ -815,7 +815,7 @@ h2 {
     hints: ['`:root { --pink: #d11d61; }` makes the property. `color: var(--pink);` uses it.', '`:is(h1, h2, b)` is a short way to write `h1, h2, b`.', '`.card:has(.new)` means: a card that has something with the class `new` inside it.']
   },
   {
-    topic: '1.3-R', about: 'Flexbox recap', title: 'Four Flexbox drills',
+    topic: '1.3-R', title: 'Four Flexbox drills',
     say: ['Four rows with the same three boxes. Move them with Flexbox only.', 'Look at the numbers. In the last row they go backwards.'],
     values: [['flex', '`display` of every `.row`'], ['center', '`align-items` of every `.row`'], ['center', '`justify-content` of `.one`'], ['flex-end', '`justify-content` of `.two`'], ['space-between', '`justify-content` of `.three`'], ['row-reverse', '`flex-direction` of `.four`'], ['12px', '`gap` of `.four`']],
     html: { ready: true, start: `<div class="row one"><b>1</b><b>2</b><b>3</b></div>

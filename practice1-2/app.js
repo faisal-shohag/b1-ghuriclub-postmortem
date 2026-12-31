@@ -279,8 +279,7 @@ $('#win').addEventListener('close', e => { if (e.target.returnValue) openTask(+e
 function drawBrief() {
   const t = task(), m = mine(save.now), total = t.hints.length, answer = m.hints > total;
   const files = [['index.html', t.html], ['style.css', t.css]].filter(([, f]) => f.done);
-  $('#brief').innerHTML = `<p class="topic">${t.topic}<br>${t.about}</p>
-    <h2>${save.now + 1}. ${t.title}</h2>
+  $('#brief').innerHTML = `<h2>${save.now + 1}. ${t.title}</h2>
     ${m.stars ? stars(m.stars) : ''}
     ${t.say.map(s => `<p>${rich(s)}</p>`).join('')}
     ${t.tree ? `<pre class="tree">${t.tree}</pre>` : ''}

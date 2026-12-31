@@ -14,7 +14,7 @@ Open `index.html` in a browser. There is nothing to install.
 - `index.html`, `rules.html`: the simple website
 - `practice1-2/`: ten HTML and CSS tasks at `/practice1-2`. Students match a target picture and win kites. Tasks live in `tasks.js`
 - `practice1-3/`: ten tasks for module 1.3. It has its own `tasks.js` and uses the script, style and snapdom of `practice1-2/`
-- After changing a practice file, raise `?v=2` in both practice `index.html` files. Browsers then load the new files together
+- After changing a practice file, raise the `?v=` number in both practice `index.html` files. Browsers then load the new files together
 - `postmortem/data.js`: all lesson text, tag descriptions and prompts
 - `postmortem/edits.js`: saves what students change under "Try it" in localStorage
 - `postmortem/labs.js`: the "Practice" experiments under "Try it"
