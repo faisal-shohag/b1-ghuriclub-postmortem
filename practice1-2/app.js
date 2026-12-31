@@ -47,8 +47,11 @@ for (const kind of ['html', 'css']) {
   const box = $('#file-' + kind), name = kind === 'html' ? 'index.html' : 'style.css';
   box.innerHTML = `<h2><span>${name}</span><small></small></h2><div class="edit"><pre class="lines" aria-hidden="true"></pre><div class="paper"><pre aria-hidden="true"></pre><textarea aria-label="${name}" aria-describedby="keys" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>`;
   const area = areas[kind] = box.querySelector('textarea');
-  area.addEventListener('input', () => { colour(kind); mine(save.now)[kind] = area.value; store(); clearTimeout(area.wait); area.wait = setTimeout(() => { showLive(); liveMatch(); }, 200); });
-  area.addEventListener('scroll', () => scrollCode(kind));
+  area.addEventListener('input', e => { colour(kind); assist(kind, area, e); mine(save.now)[kind] = area.value; store(); clearTimeout(area.wait); area.wait = setTimeout(() => { showLive(); liveMatch(); }, 200); });
+  area.addEventListener('scroll', () => { scrollCode(kind); closeHints(); });
+  for (const leave of ['blur', 'pointerdown']) area.addEventListener(leave, closeHints);
+  area.setAttribute('aria-autocomplete', 'list');
+  area.setAttribute('aria-controls', 'suggestions');
   area.addEventListener('keydown', e => typing(e, area));
 }
 function colour(kind) {
@@ -64,6 +67,7 @@ function scrollCode(kind) {
 }
 let leaving = false; // Esc, then Tab moves out of the editor, so keyboard users are not stuck.
 function typing(e, area) {
+  if (assistKey(e, area)) return;
   if (e.key === 'Escape') { leaving = true; return; }
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); check(); return; }
   if (!area.readOnly && !e.isComposing) {
@@ -102,17 +106,23 @@ function put(frame, page) {
 }
 /* Players look different in every browser and cannot be photographed, so a drawing with the same size and style takes their place. */
 const drawing = (w, h, inside) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none">${inside}</svg>`)}`;
+// Like in a browser: without the right address there is nothing to see, and without controls a video has no bar.
+const nothing = (w, h, what) => `<rect width="${w}" height="${h}" fill="#8b97ab"/><text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" font-family="Arial" font-size="14" fill="#fff">No ${what} here</text>`;
+const VIDEO = '<path d="M0 0H168V126H0Z" fill="#3f8be0"/><path d="M36 10 58 32 36 58 14 32Z" fill="#ffc21a"/><path d="M14 32H58L36 58Z" fill="#e0246b"/><path d="M136 22 152 38 136 57 120 38Z" fill="#fff"/><path d="M36 58Q44 80 34 100M136 57Q128 80 138 100" fill="none" stroke="#fff"/><circle cx="84" cy="54" r="21" fill="#14213d"/><path d="M78 43V65L96 54Z" fill="#fff"/>';
+const VIDEO_BAR = '<path d="M0 96H168V126H0Z" fill="#14213d"/><path d="M10 104V118L21 111Z" fill="#fff"/><text x="28" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text><path d="M58 109H140V113H58Z" fill="#8fa3c8"/><circle cx="60" cy="111" r="5" fill="#fff"/><path d="M148 108V105H151M157 105H160V108M160 114V117H157M151 117H148V114" fill="none" stroke="#fff" stroke-width="2"/>';
+const YOUTUBE = '<path d="M0 0H168V126H0Z" fill="#1b1b1b"/><circle cx="17" cy="16" r="9" fill="#8fa3c8"/><text x="32" y="20" font-family="Arial" font-size="12" fill="#fff">YouTube video</text><rect x="58" y="44" width="52" height="37" rx="10" fill="#f00"/><path d="M78 53V72L94 62.5Z" fill="#fff"/><path d="M0 122H168V126H0Z" fill="#6b6b6b"/><path d="M0 122H40V126H0Z" fill="#f00"/><text x="8" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text>';
+const SOUND = '<rect width="352" height="48" rx="24" fill="#fff"/><path d="M20 15V33L35 24Z" fill="#14213d"/><text x="46" y="29" font-family="Arial" font-size="14" fill="#14213d">0:00</text><path d="M88 22H290V26H88Z" fill="#8fa3c8"/><circle cx="90" cy="24" r="6" fill="#14213d"/><path d="M308 20H314L322 13V35L314 28H308Z" fill="#14213d"/>';
 const STILLS = {
-  video: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#3f8be0"/><path d="M36 10 58 32 36 58 14 32Z" fill="#ffc21a"/><path d="M14 32H58L36 58Z" fill="#e0246b"/><path d="M136 22 152 38 136 57 120 38Z" fill="#fff"/><path d="M36 58Q44 80 34 100M136 57Q128 80 138 100" fill="none" stroke="#fff"/><circle cx="84" cy="54" r="21" fill="#14213d"/><path d="M78 43V65L96 54Z" fill="#fff"/><path d="M0 96H168V126H0Z" fill="#14213d"/><path d="M10 104V118L21 111Z" fill="#fff"/><text x="28" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text><path d="M58 109H140V113H58Z" fill="#8fa3c8"/><circle cx="60" cy="111" r="5" fill="#fff"/><path d="M148 108V105H151M157 105H160V108M160 114V117H157M151 117H148V114" fill="none" stroke="#fff" stroke-width="2"/>'),
-  iframe: drawing(168, 126, '<path d="M0 0H168V126H0Z" fill="#1b1b1b"/><circle cx="17" cy="16" r="9" fill="#8fa3c8"/><text x="32" y="20" font-family="Arial" font-size="12" fill="#fff">YouTube video</text><rect x="58" y="44" width="52" height="37" rx="10" fill="#f00"/><path d="M78 53V72L94 62.5Z" fill="#fff"/><path d="M0 122H168V126H0Z" fill="#6b6b6b"/><path d="M0 122H40V126H0Z" fill="#f00"/><text x="8" y="115" font-family="Arial" font-size="11" fill="#fff">0:00</text>'),
-  audio: drawing(352, 48, '<rect width="352" height="48" rx="24" fill="#fff"/><path d="M20 15V33L35 24Z" fill="#14213d"/><text x="46" y="29" font-family="Arial" font-size="14" fill="#14213d">0:00</text><path d="M88 22H290V26H88Z" fill="#8fa3c8"/><circle cx="90" cy="24" r="6" fill="#14213d"/><path d="M308 20H314L322 13V35L314 28H308Z" fill="#14213d"/>')
+  video: (el, src) => drawing(168, 126, /(^|\/)kites\.mp4$/.test(src) ? VIDEO + (el.controls ? VIDEO_BAR : '') : nothing(168, 126, 'video')),
+  iframe: (el, src) => drawing(168, 126, /youtube(-nocookie)?\.com\/embed\/\w/.test(src) ? YOUTUBE : nothing(168, 126, 'page')),
+  audio: (el, src) => drawing(352, 48, /(^|\/)wind\.mp3$/.test(src) ? SOUND : nothing(352, 48, 'sound'))
 };
 function stills(d) {
   for (const el of d.querySelectorAll('video, audio, iframe')) {
     const style = getComputedStyle(el), img = d.createElement('img');
     for (const prop of style) img.style.setProperty(prop, style.getPropertyValue(prop));
     img.style.objectFit = 'fill';
-    img.src = STILLS[el.localName];
+    img.src = STILLS[el.localName](el, (el.getAttribute('src') ?? el.querySelector('source')?.getAttribute('src') ?? '').trim());
     el.replaceWith(img);
   }
 }
@@ -196,7 +206,8 @@ const goal = i => goals[i] ??= (async ({ html, css }) => {
   return { ...target, steps, far: wrongDots(blank.dots, target.dots) };
 })(TASKS[i]);
 
-/* The untouched starter is 0%, the same picture is 100%. Correct steps give up to 85%, so only the picture can win. */
+/* The untouched starter is 0%, the same picture is 100%. Correct steps give up to 85%, so only the picture can win.
+   While something on the must-have list is missing, the match stays below the winning mark. */
 async function measure(i, html, css) {
   const target = await goal(i), plain = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const shot = await snap(html, css, d => {
@@ -205,7 +216,8 @@ async function measure(i, html, css) {
   });
   const { passed, share } = shot.read, wrong = wrongDots(shot.dots, target.dots);
   const picture = wrong ? Math.min(99, Math.floor(100 - wrong / target.far * 100)) : 100;
-  return { plain, passed, match: Math.max(picture, Math.floor(share * 85)) };
+  const match = Math.max(picture, Math.floor(share * 85));
+  return { plain, passed, picture, match: passed.every(Boolean) ? match : Math.min(match, PASS - 1) };
 }
 
 /* While typing: show the match, but win only with the button. */
@@ -213,11 +225,11 @@ let turn = 0; // A newer change, check or task makes an older result useless.
 async function liveMatch() {
   const mineTurn = ++turn, i = save.now;
   try {
-    const { match, passed } = await measure(i, ...code());
+    const { match, picture, passed } = await measure(i, ...code());
     if (mineTurn !== turn) return;
     const left = passed.filter(x => !x).length, { best, stars } = mine(i);
     document.querySelectorAll('.checks li').forEach((li, n) => li.className = passed[n] ? 'yes' : '');
-    showMatch(match, match < PASS ? `${PASS}% wins the kite.${best ? ` Your best: ${best}%.` : ''}` : left ? `The picture matches. Must-have list: ${left} left.` : stars ? 'This kite is yours.' : 'Ready to win. Press Check my match.');
+    showMatch(match, picture >= PASS && left ? `The picture matches. Must-have list: ${left} left.` : match < PASS ? `${PASS}% wins the kite.${best ? ` Your best: ${best}%.` : ''}` : stars ? 'This kite is yours.' : 'Ready to win. Press Check my match.');
   } catch (error) { console.error(error); }
 }
 let busy = false;
@@ -228,7 +240,7 @@ async function check() {
   $('#check').disabled = true;
   const i = save.now, t = task(), m = mine(i), [html, css] = code();
   try {
-    const { match, passed, plain } = await measure(i, html, css);
+    const { match, picture, passed, plain } = await measure(i, html, css);
     if (i !== save.now) return;
     const done = match >= PASS && passed.every(Boolean), first = done && !m.stars;
     m.best = Math.max(m.best, match);
@@ -236,7 +248,7 @@ async function check() {
     store();
     drawSky();
     document.querySelectorAll('.checks li').forEach((li, n) => li.className = passed[n] ? 'yes' : 'no');
-    showMatch(match, advice(match, passed, plain));
+    showMatch(match, advice(match, picture, passed, plain));
     if (first) win(match);
   } catch (error) {
     console.error(error);
@@ -246,10 +258,10 @@ async function check() {
     $('#check').disabled = false;
   }
 }
-function advice(match, passed, css) {
+function advice(match, picture, passed, css) {
   if ((css.match(/\{/g) || []).length !== (css.match(/\}/g) || []).length) return 'A curly brace is missing in your CSS. Every { needs a }.';
   const left = passed.filter(x => !x).length;
-  if (match >= PASS && left) return `The picture matches. Now finish the must-have list: ${left} left.`;
+  if (picture >= PASS && left) return `The picture matches. Now finish the must-have list: ${left} left.`;
   if (match === 100) return 'Perfect. Every dot is the same.';
   if (match >= PASS) return 'You did it. Open Difference to find the last small change.';
   if (match === 0) return 'Nothing matches yet. Start with the biggest part of the picture.';
@@ -290,7 +302,7 @@ function drawBrief() {
     <h3>Need help?</h3>
     ${m.hints ? `<ol class="hints">${t.hints.slice(0, m.hints).map(h => `<li>${rich(h)}</li>`).join('')}</ol>` : ''}
     ${answer ? files.map(([name, f]) => `<p><b>${name}</b></p><pre class="answer">${esc(f.done)}</pre>`).join('') : `<button class="quiet" id="hint">${m.hints < total ? `Show hint ${m.hints + 1} of ${total}` : 'Show the answer'}</button>${m.hints === total && !m.stars ? '<p class="small">With the answer open, this kite gives one star.</p>' : ''}`}
-    <p class="small" id="keys">In the editor, Tab adds space. Press Esc, then Tab, to leave it. Ctrl + Enter checks your match.</p>`;
+    <p class="small" id="keys">While you type, a list helps you. Choose with the arrow keys, then press Enter. Tab adds space. Press Esc, then Tab, to leave it. Ctrl + Enter checks your match.</p>`;
 }
 $('#brief').addEventListener('click', async e => {
   if (e.target.id === 'hint') { mine(save.now).hints++; store(); drawBrief(); ($('#hint') || $('#brief')).focus(); }
@@ -311,6 +323,7 @@ function fill(kind, value) {
   colour(kind);
 }
 async function openTask(i) {
+  closeHints();
   save.now = i;
   store();
   const m = mine(i);
