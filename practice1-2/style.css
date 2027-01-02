@@ -51,6 +51,7 @@ main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-tem
 .values button { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.15rem 0.5rem; border-radius: 6px; background: var(--air); text-align: left; }
 .values button:hover { background: #cfe3f8; }
 .brief .values button code { color: var(--ink); }
+.values li:not(.long) button { flex: none; }
 .values .long { flex-direction: column; gap: 0.2rem; }
 .brief .values .long code { font-size: 0.78em; overflow-wrap: anywhere; }
 .values i { flex: none; align-self: center; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgb(20 33 61 / 0.3); }
@@ -105,14 +106,16 @@ main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-tem
 /* Pictures */
 .pictures { display: flex; flex-direction: column; gap: 0.8rem; min-height: 0; overflow: hidden auto; scrollbar-width: thin; padding: 1px 1px 0; margin: -1px -1px 0; }
 figcaption { display: flex; justify-content: space-between; align-items: center; min-height: 34px; margin-bottom: 0.3rem; font-weight: 800; }
+.modes[hidden] { display: none; }
+.modes .yes::after { content: " ✓"; color: #0b7a50; }
 .modes { display: flex; padding: 3px; border-radius: 18px; background: #cfe0f4; font-size: 0.92rem; }
 .modes button { padding: 0.1rem 0.7rem; border-radius: 15px; font-weight: 600; }
 .modes button:hover { background: rgb(255 255 255 / 0.6); }
 .modes [aria-pressed="true"] { background: #fff; }
-.pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgb(20 33 61 / 0.16); }
+.pic { position: relative; width: min(100%, 75% * var(--w, 400) / var(--h, 300)); margin-inline: auto; aspect-ratio: var(--w, 400) / var(--h, 300); overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgb(20 33 61 / 0.16); }
 .pic img { display: block; width: 100%; height: 100%; }
 .pic img:not([src]) { visibility: hidden; }
-#live { width: 400px; height: 300px; border: 0; transform-origin: 0 0; transform: scale(var(--size, 1)); background: #fff; }
+#live { width: calc(var(--w, 400) * 1px); height: calc(var(--h, 300) * 1px); border: 0; transform-origin: 0 0; transform: scale(calc(var(--box, 400) / var(--w, 400))); background: #fff; }
 #over, #slide { position: absolute; inset: 0; display: none; }
 #mine[data-mode="slide"] #over { display: block; clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0); }
 #mine[data-mode="slide"]::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 3px; translate: -50% 0; background: var(--pink); pointer-events: none; }

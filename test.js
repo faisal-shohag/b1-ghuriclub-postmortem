@@ -50,10 +50,10 @@ assert.equal(JSON.stringify(readCss('h1 { color: red; }', () => true)), '{"good"
 assert.equal(JSON.stringify(cssChanges({ color: 'white', margin: '0', gap: '4px' }, css.good)), '{"css":{"color":"red"},"off":["gap"]}');
 
 // Practice pages: ten tasks cover every lesson, and every value a student needs is in the answer.
-const versions = ['1-2', '1-3'].flatMap(m => [...read(`practice${m}/index.html`).matchAll(/(?:style\.css|snapdom\.js|tasks\.js|suggest\.js|app\.js)(\?v=\d+)?"/g)].map(x => x[1]));
-assert(versions.length === 10 && versions[0] && new Set(versions).size === 1, 'practice files need the same ?v= number');
+const versions = ['1-2', '1-3', '1-4'].flatMap(m => [...read(`practice${m}/index.html`).matchAll(/(?:style\.css|snapdom\.js|tasks\.js|suggest\.js|app\.js)(\?v=\d+)?"/g)].map(x => x[1]));
+assert(versions.length === 15 && versions[0] && new Set(versions).size === 1, 'practice files need the same ?v= number');
 assert(read('practice1-2/app.js').includes("'web-postmortem-practice' + MODULE.id"), 'each practice page must save under its own name');
-const lessons = { '1.2': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '1.3': [1, 2, 3, 4, 5, 6, 7, 8, 'A', 'R'] };
+const lessons = { '1.2': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], '1.3': [1, 2, 3, 4, 5, 6, 7, 8, 'A', 'R'], '1.4': [1, 2, 3, 4, 5, 6, 7, 8] };
 for (const module in lessons) {
   const { MODULE, TASKS } = vm.runInNewContext(read(`practice${module.replace('.', '-')}/tasks.js`) + ';({ MODULE, TASKS })');
   assert.equal(MODULE.id, module.replace('.', '-'));

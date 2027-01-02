@@ -1,6 +1,7 @@
 // The ten tasks. `start` is what the student gets, `done` makes the target image.
 // `topic` is the lesson number. Students do not see it; test.js uses it.
 // ready: true means that file is finished and cannot be edited.
+// views: several pictures of one page, each with a name, a screen size and maybe scroll, hover, focus or visited.
 // Checks look at the student's page (d) and their CSS without comments (css).
 const MODULE = { id: '1-2', end: 'You finished module 1.2. You can build a page with HTML and style it with CSS.' };
 const RESET = `* {

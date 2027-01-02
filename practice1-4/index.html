@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 1.4 | Ghuri Club</title>
+  <meta name="description" content="Ten tasks about Grid, position and phone screens. Match the picture and win a kite.">
+  <link rel="icon" href="../assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../practice1-2/style.css?v=5">
+</head>
+<body>
+  <header class="sky">
+    <div class="top">
+      <a class="home" href="../index.html"><img src="../assets/logo.svg" alt="" width="28" height="28">Ghuri Club</a>
+      <h1>Practice 1.4: match the picture, win the kite</h1>
+      <p class="score"><b id="height"></b><span id="won"></span></p>
+    </div>
+    <nav aria-label="Tasks"><ol id="kites"></ol></nav>
+  </header>
+
+  <main>
+    <section class="brief" id="brief" aria-label="Task" tabindex="-1"></section>
+    <div class="split" data-split="brief" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the task panel" title="Drag to resize. Double-click to reset."></div>
+
+    <section class="code" aria-label="Code">
+      <div class="file" id="file-html"></div>
+      <div class="split" data-split="files" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize the two code panels" title="Drag to resize. Double-click to reset."></div>
+      <div class="file" id="file-css"></div>
+      <div class="actions">
+        <button class="main" id="check">Check my match</button>
+        <button class="quiet" id="again">Start again</button>
+        <p class="now"><b id="now">0%</b> match</p>
+        <div class="result">
+          <div class="bar"><i id="fill"></i></div>
+          <p id="message" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="split" data-split="pics" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize the pictures panel" title="Drag to resize. Double-click to reset."></div>
+    <section class="pictures" aria-label="Pictures">
+      <figure>
+        <figcaption>Target</figcaption>
+        <div class="pic"><img id="target" alt="The picture to match"></div>
+      </figure>
+      <figure>
+        <figcaption>Yours
+          <span class="modes" role="group" aria-label="How to look">
+            <button data-mode="live" aria-pressed="true">Live</button>
+            <button data-mode="slide" aria-pressed="false">Slide</button>
+            <button data-mode="diff" aria-pressed="false">Difference</button>
+          </span>
+        </figcaption>
+        <div class="pic" id="mine" data-mode="live">
+          <iframe id="live" title="Your page" sandbox="allow-same-origin" tabindex="-1"></iframe>
+          <img id="over" alt="">
+          <input type="range" id="slide" min="0" max="100" value="50" aria-label="Slide between target and yours">
+        </div>
+      </figure>
+    </section>
+  </main>
+
+  <dialog id="win" aria-labelledby="win-title"></dialog>
+
+  <script src="../practice1-2/snapdom.js?v=5"></script>
+  <script src="tasks.js?v=5"></script>
+  <script src="../practice1-2/suggest.js?v=5"></script>
+  <script src="../practice1-2/app.js?v=5"></script>
+</body>
+</html>

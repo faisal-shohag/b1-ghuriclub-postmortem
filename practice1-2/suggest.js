@@ -13,7 +13,7 @@ const ATTR_LIST = {
 };
 const NO_VALUE = words('controls muted loop required checked selected');
 const TYPES = { input: words('text email radio checkbox submit password number date tel'), button: words('submit button reset') };
-const PROP_LIST = words('color background-color display padding margin width height border border-radius font-size font-family font-weight font-style text-align text-decoration line-height gap justify-content align-items flex-direction flex-wrap flex box-shadow background background-image background-size background-position background-repeat list-style max-width min-height min-width max-height box-sizing position top right bottom left visibility opacity overflow margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left border-top border-right border-bottom border-left font text-transform text-indent letter-spacing vertical-align object-fit cursor transition transform z-index align-self order grid-template-columns');
+const PROP_LIST = words('color background-color display padding margin width height border border-radius font-size font-family font-weight font-style text-align text-decoration line-height gap justify-content align-items flex-direction flex-wrap flex box-shadow background background-image background-size background-position background-repeat list-style max-width min-height min-width max-height box-sizing position top right bottom left visibility opacity overflow margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left border-top border-right border-bottom border-left font text-transform text-indent letter-spacing vertical-align object-fit cursor transition transform z-index align-self order grid-template-columns grid-template-rows grid-column grid-row outline');
 const COLOUR = words('white black transparent'), LINE = words('none solid dashed dotted'), SIDE = words('center flex-start flex-end space-between space-around space-evenly');
 const VALUE_LIST = {
   color: COLOUR, 'background-color': COLOUR, display: words('flex block inline-block inline none grid'), 'justify-content': SIDE, 'align-items': words('center flex-start flex-end stretch'),
@@ -21,7 +21,8 @@ const VALUE_LIST = {
   'font-weight': words('bold normal'), 'font-style': words('italic normal'), 'font-family': ['Arial, sans-serif', 'Georgia, serif'], 'list-style': words('none disc'), border: LINE, 'border-top': LINE,
   'border-right': LINE, 'border-bottom': LINE, 'border-left': LINE, 'box-sizing': words('border-box content-box'), position: words('relative absolute fixed sticky static'), visibility: words('hidden visible'),
   overflow: words('hidden auto scroll visible'), 'background-repeat': words('no-repeat repeat'), 'background-position': words('center right bottom left top'), 'background-size': words('cover contain'),
-  'object-fit': words('cover contain'), cursor: words('pointer default'), 'text-transform': words('uppercase lowercase capitalize'), margin: words('auto')
+  'object-fit': words('cover contain'), cursor: words('pointer default'), 'text-transform': words('uppercase lowercase capitalize'), margin: words('auto'), width: words('auto'), height: words('auto'), outline: LINE,
+  'grid-template-columns': ['repeat(3, 1fr)', '1fr'], 'grid-column': ['span 2']
 };
 
 const noNotes = s => s.replace(/<!--[\s\S]*?(-->|$)/g, '');
@@ -55,6 +56,7 @@ function suggest(kind, before) {
   }
   const plain = before.replace(/\/\*[\s\S]*?(\*\/|$)/g, '');
   if (plain.lastIndexOf('{') <= plain.lastIndexOf('}')) return;
+  if (/@(media|supports)[^{}]*$/.test(plain.slice(0, plain.lastIndexOf('{')))) return; // Here comes a selector, not a property.
   const line = plain.slice(Math.max(plain.lastIndexOf('{'), plain.lastIndexOf(';')) + 1), colon = line.indexOf(':');
   if (colon < 0) { const word = line.match(/^\s*([a-z-]+)$/i)?.[1]; return word && { word, list: PROP_LIST, prop: true }; }
   const word = line.slice(colon + 1).match(/(?:^|\s)([a-z-]*)$/i)?.[1];
